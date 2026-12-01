@@ -29,7 +29,7 @@ const conjuntivite = {
     "SPECIUM — Intelligent System Design",
     "WCOEN — balancete pessoal pelo WhatsApp",
     "xSPECTRO — laboratório quantitativo auditável (cripto, só dry-run)",
-    "NodeBeat — monitor de MikroTiks (internet e VPN) com alerta antes do cliente ligar e inventário de rede",
+    "NodeBeat — monitor de MikroTiks e switches com alerta antes do cliente ligar, eventos, mapa de rede e de ataques",
   ],
   stack: {
     frontend: ["React 19", "Vite", "Tailwind CSS", "shadcn/ui", "React Flow", "Flutter Web"],
@@ -143,7 +143,7 @@ Arquitetura em [`docs/ARCHITECTURE.md`](https://github.com/conjuntivite/WCOEN/bl
 | | |
 |---|---|
 | 💬 **Comandos curtos** | `/d` despesa, `/r` receita, `/t` transferência, `/desfazer`; data opcional `dd/mm` e `@conta` em qualquer posição |
-| 🏦 **Contas correntes** | Várias contas por cliente, com favorita, saldo inicial e transferência entre elas (fora do balancete) |
+| 🏦 **Contas correntes** | Várias contas por cliente, com favorita, saldo inicial e transferência entre elas (fora do balancete); o saldo atual pode ser corrigido direto, com histórico de ajustes |
 | 📸 **Nota por foto** | Foto do cupom com `/nota`: a IA lê total, data e emitente e o bot devolve o comando pronto; `/ok` lança |
 | 📊 **Relatórios** | Balancete do dia, resumos mensal, semanal e anual, e extrato paginado do mais recente ao mais antigo |
 | 🔎 **Auditoria com IA** | Ranking dos maiores gastos e comparação com o período anterior calculados em código; a IA (OpenRouter) só escreve as dicas |
@@ -158,18 +158,26 @@ reclamando. O sistema lê cada roteador pela API-SSL, com um usuário só de lei
 que imita um monitor cardíaco: um bip por batida com tudo no ar, e o apito contínuo quando um roteador fica fora.
 De hora em hora ele também guarda o inventário de rede de cada roteador, para a equipe conferir se uma faixa de IP,
 uma porta ou um IP interno está livre antes de montar um condomínio novo ou instalar um equipamento.
+Hoje ele vai além do roteador: recebe os logs das MKs, desenha o mapa de rede até o aparelho na ponta, acompanha
+os switches (SNMP e UniFi) e mostra num mapa ao vivo de onde vêm as tentativas de acesso pela internet.
 
 | | |
 |---|---|
-| 💓 **Painel monitor cardíaco** | Traçado de ECG por roteador; o apito contínuo só toca depois de 2 min fora, para não alarmar por uma leitura isolada. Tema claro e escuro (Trade UI) |
+| 💓 **Painel monitor cardíaco** | Traçado de ECG por roteador; o apito contínuo só toca depois de 2 min fora, para não alarmar por uma leitura isolada. Tema claro e escuro (Trade UI), salvo por usuário |
 | 🔊 **Som configurável** | Bip de batimento e apito de perda ligados separadamente (ou só o visual); dentro de um condomínio o som segue só aquele roteador |
-| 🗺️ **Inventário de rede** | Faixas de IP de cada condomínio (inclusive as que a VPN anuncia) e as da sede, com aviso de sobreposição e "conferir faixa" antes de configurar o roteador novo |
-| 🔌 **Portas e IPs** | Redirecionamentos de porta, serviços abertos para a internet e IPs vistos no DHCP e na ARP, com "conferir porta" e "conferir IP" e aviso quando a leitura está desatualizada |
 | 🔍 **Diagnóstico da queda** | Ping no IP público (link do provedor), ping no IP do túnel (VPN) e leitura da API: separa **Offline**, **VPN caiu** e **Erro de acesso** |
 | 🚨 **Alertas confirmados** | Webhook de queda e de retorno (início, fim e duração) só depois de 2 min; se a internet da própria sede cair, os alertas congelam em vez de disparar em massa |
 | 📊 **Saúde do roteador** | CPU, memória, uptime, versão do RouterOS e interfaces vigiadas (link principal, link reserva, portas da LAN) |
-| 🔐 **Acesso seguro** | API-SSL com o certificado fixado por SHA-256, senhas cifradas no banco e usuário de monitoramento restrito por IP |
-| 🐳 **Deploy** | Docker Compose (FastAPI, worker, MongoDB, Redis e nginx com HTTPS) num CT LXC do Proxmox; 169 testes no backend (pytest) e 62 no front (Flutter) |
+| 🧰 **Preparar MK** | Script RouterOS que se descobre sozinho (versão, uma ou duas WANs, IP público, IP do túnel, MK sem VPN ou na rede da sede), cria o usuário de leitura e libera só o NodeBeat; nada é alterado se algo não bater |
+| 🛠️ **Ações pelo painel** | Reiniciar a MK (com janela sem alerta), trocar o peer do IPsec e liberar porta para um IP interno, com um usuário de alteração separado e só quando habilitado |
+| 📜 **Eventos (syslog)** | Receptor UDP que classifica os logs das MKs e dos switches; aba Eventos com semáforo, gráficos por período e aviso de "acima do habitual" |
+| 🗺️ **Inventário de rede** | Faixas de IP de cada condomínio (inclusive as que a VPN anuncia) e as da sede, com aviso de sobreposição e "conferir faixa" antes de configurar o roteador novo |
+| 🔌 **Portas e IPs** | Redirecionamentos de porta, serviços abertos para a internet e IPs vistos no DHCP e na ARP, com "conferir porta" e "conferir IP" e aviso quando a leitura está desatualizada |
+| 🕸️ **Mapa de rede** | Árvore MK → porta → switch → aparelho, com fabricante pelo MAC e ping dos aparelhos vigiados (câmeras, leitores faciais); switches gerenciáveis descobertos por SNMP (BRIDGE-MIB, LLDP) |
+| 🔀 **Switches** | Integração com o controlador UniFi: portas desenhadas como no equipamento, PoE, tráfego, clientes que caem e capacidade com projeção |
+| 🌍 **Mapa de ataques** | Tentativas de login vindas da internet, geolocalizadas por país com base offline (DB-IP Lite), ao vivo, com modo TV para a parede da sala |
+| 🔐 **Acesso seguro** | API-SSL com o certificado fixado por SHA-256, senhas cifradas no banco, usuário de monitoramento restrito por IP e gestão de usuários pelo admin |
+| 🐳 **Deploy** | Docker Compose (FastAPI, worker, receptor de syslog, MongoDB, Redis e nginx com HTTPS) num CT LXC do Proxmox; 656 testes no backend (pytest) e 396 no front (Flutter) |
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-xspectro-dark.svg"><img src="assets/card-xspectro-light.svg" alt="xSPECTRO — laboratório quantitativo auditável de trading cripto, só dry-run (repositório privado)" width="100%"></picture>
 
