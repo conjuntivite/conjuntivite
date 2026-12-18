@@ -29,10 +29,10 @@ const conjuntivite = {
     "SPECIUM — Intelligent System Design",
     "WCOEN — balancete pessoal pelo WhatsApp",
     "xSPECTRO — laboratório quantitativo auditável (cripto, só dry-run)",
-    "NodeBeat — monitor de MikroTiks e switches com alerta antes do cliente ligar, eventos, mapa de rede e de ataques",
+    "NodeBeat — monitor de MikroTiks e switches com alerta antes do cliente ligar, eventos, mapa de rede, mapa de ataques e segurança das MKs",
   ],
   stack: {
-    frontend: ["React 19", "Vite", "Tailwind CSS", "shadcn/ui", "React Flow", "Flutter Web"],
+    frontend: ["React 19", "Vite", "Tailwind CSS", "shadcn/ui", "React Flow", "three.js", "Flutter Web"],
     backend: ["Node.js (puro, sem framework)", "TypeScript", "Python (FastAPI)", "MongoDB", "PostgreSQL", "Redis", "Docker", "Baileys (WhatsApp)"],
     mapas: ["Leaflet", "MapLibre", "OpenStreetMap"],
     quant: ["Python", "Freqtrade", "pandas", "PyTorch (ROCm)"],
@@ -54,6 +54,7 @@ const conjuntivite = {
 ![TailwindCSS](https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)
 ![shadcn/ui](https://img.shields.io/badge/shadcn%2Fui-000000?style=for-the-badge&logo=shadcnui&logoColor=white)
 ![Radix UI](https://img.shields.io/badge/Radix_UI-161618?style=for-the-badge&logo=radixui&logoColor=white)
+![three.js](https://img.shields.io/badge/three.js-000000?style=for-the-badge&logo=threedotjs&logoColor=white)
 ![Flutter](https://img.shields.io/badge/Flutter_Web-02569B?style=for-the-badge&logo=flutter&logoColor=white)
 
 **Back-end**<br>
@@ -111,10 +112,13 @@ projeto num canvas e o sistema aponta o que falta pra instalação funcionar de 
 | 💡 **Motor de sugestões** | Recalcula a cada item o que falta (switch PoE, cabo, fonte, gravação), separando essencial de recomendado |
 | 🤖 **Validação de PDF com IA** | Lê um orçamento pronto em PDF, classifica os itens em lotes e aponta erros e faltas (DeepSeek via OpenRouter). Uma **memória de classificação** no banco reaproveita respostas anteriores: orçamento com itens já conhecidos nem chama a IA |
 | 🗺️ **Mapa e planta baixa** | Posiciona câmeras no endereço real ou na planta, com área de cobertura por resolução (IEC 62676-4) |
+| 🎥 **Simulador de visão da câmera** | Escolhe a lente (sensor + distância focal, varifocal e PTZ dentro da faixa da ficha) e calcula o ângulo; prévia pixelada de rosto e placa na distância real e vista 3D com o cone de visão e as faixas no chão; compara a câmera do cliente com uma alternativa do catálogo |
+| 🗄️ **Rack e quadro em 3D** | Encaixe dos equipamentos do orçamento: rack por U (bandejas lado a lado, peça deitada, 1U de folga, profundidade) e quadro de comando por mm (faixas entre eletrocalhas, baterias no piso); arrastar no 3D, veredito "cabe / não cabe" e sugestão do menor rack ou quadro cadastrado que comporta. Equipamentos desenhados a partir das fotos e medidas dos datasheets |
+| 🧪 **Estúdio 3D** | Compara câmeras lado a lado e monta racks e quadros livremente, fora de um orçamento |
 | 📦 **Catálogo** | +450 produtos em +140 categorias, com ficha técnica e comparação lado a lado; exporta e importa para um arquivo versionado no Git |
 | 📑 **Fichas de datasheets oficiais** | Intelbras, Hikvision, ONE e SIAM validados no datasheet do fabricante (alimentação, PoE, zonas, compatibilidade entre linhas) — a IA consulta só a ficha do modelo citado |
 | 🛎️ **Assistente de projeto** | Monta o projeto a partir de regras fixas dos fabricantes (SIAM/ONE: facial por marca, antena veicular na rede, 1 acesso por controladora, sensores e barreiras) e importa direto pro canvas |
-| 🔐 **Acesso** | Etapas do orçamento (aberto → negociação → fechado) e permissão por tela, editável pelo admin, que também cadastra usuários pela tela |
+| 🔐 **Acesso** | Etapas do orçamento (aberto → negociação → fechado) e permissão por tela, editável pelo admin; cadastro aberto cria a conta sem telas até o admin liberar; limite de tentativas de login e sessões que vencem sozinhas |
 | 🎨 **Trade UI** | Design system próprio (tokens, componentes, tema claro e escuro) compartilhado com o WCOEN. Arquitetura documentada em [`docs/ARCHITECTURE.md`](https://github.com/conjuntivite/SPECIUM/blob/main/docs/ARCHITECTURE.md) |
 
 
@@ -143,6 +147,7 @@ Arquitetura em [`docs/ARCHITECTURE.md`](https://github.com/conjuntivite/WCOEN/bl
 | | |
 |---|---|
 | 💬 **Comandos curtos** | `/d` despesa, `/r` receita, `/t` transferência, `/desfazer`; data opcional `dd/mm` e `@conta` em qualquer posição |
+| 👤 **Por pessoa** | Guarda quem lançou cada gasto no grupo; `/quem` mostra o total de cada pessoa e o dashboard tem um cartão por pessoa. Reconhece a mesma pessoa mesmo quando o WhatsApp a identifica por dois IDs (número e LID) |
 | 🏦 **Contas correntes** | Várias contas por cliente, com favorita, saldo inicial e transferência entre elas (fora do balancete); o saldo atual pode ser corrigido direto, com histórico de ajustes |
 | 📸 **Nota por foto** | Foto do cupom com `/nota`: a IA lê total, data e emitente e o bot devolve o comando pronto; `/ok` lança |
 | 📊 **Relatórios** | Balancete do dia, resumos mensal, semanal e anual, e extrato paginado do mais recente ao mais antigo |
@@ -159,25 +164,27 @@ que imita um monitor cardíaco: um bip por batida com tudo no ar, e o apito cont
 De hora em hora ele também guarda o inventário de rede de cada roteador, para a equipe conferir se uma faixa de IP,
 uma porta ou um IP interno está livre antes de montar um condomínio novo ou instalar um equipamento.
 Hoje ele vai além do roteador: recebe os logs das MKs, desenha o mapa de rede até o aparelho na ponta, acompanha
-os switches (SNMP e UniFi) e mostra num mapa ao vivo de onde vêm as tentativas de acesso pela internet.
+os switches (SNMP e UniFi), mostra num mapa ao vivo de onde vêm as tentativas de acesso pela internet e
+vigia a segurança de cada MK, bloqueando atacantes e limpando invasões.
 
 | | |
 |---|---|
-| 💓 **Painel monitor cardíaco** | Traçado de ECG por roteador; o apito contínuo só toca depois de 2 min fora, para não alarmar por uma leitura isolada. Tema claro e escuro (Trade UI), salvo por usuário |
+| 💓 **Painel monitor cardíaco** | Traçado de ECG por roteador; o apito contínuo só toca depois de 2 min fora, para não alarmar por uma leitura isolada. Tema claro e escuro (Trade UI, marca Grafite & Aço) e cor de destaque escolhidos por usuário |
 | 🔊 **Som configurável** | Bip de batimento e apito de perda ligados separadamente (ou só o visual); dentro de um condomínio o som segue só aquele roteador |
 | 🔍 **Diagnóstico da queda** | Ping no IP público (link do provedor), ping no IP do túnel (VPN) e leitura da API: separa **Offline**, **VPN caiu** e **Erro de acesso** |
 | 🚨 **Alertas confirmados** | Webhook de queda e de retorno (início, fim e duração) só depois de 2 min; se a internet da própria sede cair, os alertas congelam em vez de disparar em massa |
 | 📊 **Saúde do roteador** | CPU, memória, uptime, versão do RouterOS e interfaces vigiadas (link principal, link reserva, portas da LAN) |
 | 🧰 **Preparar MK** | Script RouterOS que se descobre sozinho (versão, uma ou duas WANs, IP público, IP do túnel, MK sem VPN ou na rede da sede), cria o usuário de leitura e libera só o NodeBeat; nada é alterado se algo não bater |
 | 🛠️ **Ações pelo painel** | Reiniciar a MK (com janela sem alerta), trocar o peer do IPsec e liberar porta para um IP interno, com um usuário de alteração separado e só quando habilitado |
-| 📜 **Eventos (syslog)** | Receptor UDP que classifica os logs das MKs e dos switches; aba Eventos com semáforo, gráficos por período e aviso de "acima do habitual" |
+| 📜 **Eventos (syslog)** | Receptor UDP que classifica os logs das MKs e dos switches; aba Eventos com semáforo, gráficos por período, aviso de "acima do habitual" e um "Atenção agora" que explica o evento, os IPs envolvidos e o que fazer |
 | 🗺️ **Inventário de rede** | Faixas de IP de cada condomínio (inclusive as que a VPN anuncia) e as da sede, com aviso de sobreposição e "conferir faixa" antes de configurar o roteador novo |
 | 🔌 **Portas e IPs** | Redirecionamentos de porta, serviços abertos para a internet e IPs vistos no DHCP e na ARP, com "conferir porta" e "conferir IP" e aviso quando a leitura está desatualizada |
 | 🕸️ **Mapa de rede** | Árvore MK → porta → switch → aparelho, com fabricante pelo MAC e ping dos aparelhos vigiados (câmeras, leitores faciais); switches gerenciáveis descobertos por SNMP (BRIDGE-MIB, LLDP) |
 | 🔀 **Switches** | Integração com o controlador UniFi: portas desenhadas como no equipamento, PoE, tráfego, clientes que caem e capacidade com projeção |
-| 🌍 **Mapa de ataques** | Tentativas de login vindas da internet, geolocalizadas por país com base offline (DB-IP Lite), ao vivo, com modo TV para a parede da sala |
+| 🌍 **Mapa de ataques** | Tentativas de login vindas da internet, geolocalizadas por país com base offline (DB-IP Lite), ao vivo, em aba própria com bloqueio direto pelo mapa e modo TV (com a bandeira do país) para a parede da sala |
+| 🛡️ **Segurança das MKs** | Tela Segurança com o diagnóstico de cada MK (serviços expostos, Winbox, SSH, chaves importadas); bloqueio de atacantes por address-list, correções e limpeza de invasão com prévia e desfazer; vigilância periódica que alerta só o que é novo. Ações só para admin, e o Winbox nunca fica trancado |
 | 🔐 **Acesso seguro** | API-SSL com o certificado fixado por SHA-256, senhas cifradas no banco, usuário de monitoramento restrito por IP e gestão de usuários pelo admin |
-| 🐳 **Deploy** | Docker Compose (FastAPI, worker, receptor de syslog, MongoDB, Redis e nginx com HTTPS) num CT LXC do Proxmox; 656 testes no backend (pytest) e 396 no front (Flutter) |
+| 🐳 **Deploy** | Docker Compose (FastAPI, worker, receptor de syslog, MongoDB, Redis e nginx com HTTPS) num CT LXC do Proxmox; mais de 740 testes no backend (pytest) e 410 no front (Flutter) |
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-xspectro-dark.svg"><img src="assets/card-xspectro-light.svg" alt="xSPECTRO — laboratório quantitativo auditável de trading cripto, só dry-run (repositório privado)" width="100%"></picture>
 
@@ -236,93 +243,6 @@ de volta. Sem servidor de aplicação: HTML e JavaScript estáticos.
 ![Troféus](https://github-profile-trophy.vercel.app/?username=conjuntivite&theme=tokyonight&no-frame=true&row=1&column=7)
 
 </details>
-
-
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/sec-waka-dark.svg"><img src="assets/sec-waka-light.svg" alt="Tempo de código (WakaTime)" width="100%"></picture>
-
-<!--START_SECTION:waka-->
-![Code Time](http://img.shields.io/badge/Code%20Time-47%20hrs%2048%20mins-blue?style=flat)
-
-![AI Code Time](http://img.shields.io/badge/AI%20Code%20Time-48%20hrs%2035%20mins-blue?style=flat)
-
-![Profile Views](http://img.shields.io/badge/Visualizac%C3%B5es%20do%20perfil-3-blue?style=flat)
-
-**🐱 Meus dados no GitHub** 
-
-> 📦 48.3 kB Usado no armazenamento do GitHub 
- > 
-> 🏆 782 Contribuições no ano de 2026
- > 
-> 🚫 Não aberto para contratação
- > 
-> 📜 9 Repositórios Públicos 
- > 
-> 🔑 1 Repositórios Privados 
- > 
-**Eu sou diurno 🐤** 
-
-```text
-🌞 Manhã                  1513 commits        ██████░░░░░░░░░░░░░░░░░░░   24.27 % 
-🌆 Tarde                  2388 commits        ██████████░░░░░░░░░░░░░░░   38.31 % 
-🌃 Noite                  1717 commits        ███████░░░░░░░░░░░░░░░░░░   27.54 % 
-🌙 Madrugada              616 commits         ██░░░░░░░░░░░░░░░░░░░░░░░   09.88 % 
-```
-📅 **Sou mais produtivo em Sexta-Feira** 
-
-```text
-Segunda-Feira            1148 commits        █████░░░░░░░░░░░░░░░░░░░░   18.42 % 
-Terça-Feira              635 commits         ███░░░░░░░░░░░░░░░░░░░░░░   10.19 % 
-Quarta-Feira             917 commits         ████░░░░░░░░░░░░░░░░░░░░░   14.71 % 
-Quinta-Feira             1208 commits        █████░░░░░░░░░░░░░░░░░░░░   19.38 % 
-Sexta-Feira              1301 commits        █████░░░░░░░░░░░░░░░░░░░░   20.87 % 
-Sábado                   893 commits         ████░░░░░░░░░░░░░░░░░░░░░   14.32 % 
-Domingo                  132 commits         █░░░░░░░░░░░░░░░░░░░░░░░░   02.12 % 
-```
-
-
-📊 **Esta semana eu gastei meu tempo em** 
-
-```text
-🕑︎ Fuso horário: America/Sao_Paulo
-
-💬 Linguagens de programação: 
-Nenhuma atividade rastreada esta semana
-
-🔥 Editores: 
-Nenhuma atividade rastreada esta semana
-
-🐱‍💻 Projetos: 
-Nenhuma atividade rastreada esta semana
-
-💻 Sistema operacional: 
-Nenhuma atividade rastreada esta semana
-```
-
-🤖 **AI Coding This Week** 
-
-```text
-No AI Coding Activity Tracked This Week
-```
-
-**Eu geralmente programo em CSS** 
-
-```text
-CSS                      2 repos             ██████░░░░░░░░░░░░░░░░░░░   25.00 % 
-Python                   2 repos             ██████░░░░░░░░░░░░░░░░░░░   25.00 % 
-JavaScript               2 repos             ██████░░░░░░░░░░░░░░░░░░░   25.00 % 
-Dart                     1 repo              ███░░░░░░░░░░░░░░░░░░░░░░   12.50 % 
-TypeScript               1 repo              ███░░░░░░░░░░░░░░░░░░░░░░   12.50 % 
-```
-
-
-
-**Linha do tempo**
-
-![Lines of Code chart](https://raw.githubusercontent.com/conjuntivite/conjuntivite/main/assets/bar_graph.png)
-
-
- Last Updated on 18/12/2026 09:58:10 UTC
-<!--END_SECTION:waka-->
 
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/sec-snake-dark.svg"><img src="assets/sec-snake-light.svg" alt="Atividade recente" width="100%"></picture>
