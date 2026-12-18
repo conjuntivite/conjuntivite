@@ -245,6 +245,12 @@ de volta. Sem servidor de aplicação: HTML e JavaScript estáticos.
 </details>
 
 
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/sec-waka-dark.svg"><img src="assets/sec-waka-light.svg" alt="Dados do GitHub" width="100%"></picture>
+
+<!--START_SECTION:waka-->
+<!--END_SECTION:waka-->
+
+
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/sec-snake-dark.svg"><img src="assets/sec-snake-light.svg" alt="Atividade recente" width="100%"></picture>
 
 <picture>
