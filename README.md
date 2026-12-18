@@ -248,6 +248,38 @@ de volta. Sem servidor de aplicação: HTML e JavaScript estáticos.
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/sec-waka-dark.svg"><img src="assets/sec-waka-light.svg" alt="Dados do GitHub" width="100%"></picture>
 
 <!--START_SECTION:waka-->
+![Profile Views](http://img.shields.io/badge/Visualizac%C3%B5es%20do%20perfil-3-blue?style=flat)
+
+**🐱 Meus dados no GitHub** 
+
+> 📦 48.3 kB Usado no armazenamento do GitHub 
+ > 
+> 🏆 790 Contribuições no ano de 2026
+ > 
+> 🚫 Não aberto para contratação
+ > 
+> 📜 9 Repositórios Públicos 
+ > 
+> 🔑 1 Repositórios Privados 
+ > 
+**Eu geralmente programo em CSS** 
+
+```text
+CSS                      2 repos             ██████░░░░░░░░░░░░░░░░░░░   25.00 % 
+Python                   2 repos             ██████░░░░░░░░░░░░░░░░░░░   25.00 % 
+JavaScript               2 repos             ██████░░░░░░░░░░░░░░░░░░░   25.00 % 
+Dart                     1 repo              ███░░░░░░░░░░░░░░░░░░░░░░   12.50 % 
+TypeScript               1 repo              ███░░░░░░░░░░░░░░░░░░░░░░   12.50 % 
+```
+
+
+
+**Linha do tempo**
+
+![Lines of Code chart](https://raw.githubusercontent.com/conjuntivite/conjuntivite/main/assets/bar_graph.png)
+
+
+ Last Updated on 18/12/2026 20:48:13 UTC
 <!--END_SECTION:waka-->
 
 
