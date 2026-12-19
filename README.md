@@ -30,12 +30,14 @@ const conjuntivite = {
     "WCOEN — balancete pessoal pelo WhatsApp",
     "xSPECTRO — laboratório quantitativo auditável (cripto, só dry-run)",
     "NodeBeat — monitor de MikroTiks e switches com alerta antes do cliente ligar, eventos, mapa de rede, mapa de ataques e segurança das MKs",
+    "Isekai RPG — RPG de turno isekai em 3D (Godot), pra jogar no celular e no PC",
   ],
   stack: {
     frontend: ["React 19", "Vite", "Tailwind CSS", "shadcn/ui", "React Flow", "three.js", "Flutter Web"],
     backend: ["Node.js (puro, sem framework)", "TypeScript", "Python (FastAPI)", "MongoDB", "PostgreSQL", "Redis", "Docker", "Baileys (WhatsApp)"],
     mapas: ["Leaflet", "MapLibre", "OpenStreetMap"],
     quant: ["Python", "Freqtrade", "pandas", "PyTorch (ROCm)"],
+    jogos: ["Godot 4", "GDScript"],
     ia: ["OpenRouter (DeepSeek V4 Flash)", "Claude Code"],
     design: "Trade UI — design system próprio, tema claro/escuro",
   },
@@ -79,6 +81,9 @@ const conjuntivite = {
 ![Freqtrade](https://img.shields.io/badge/Freqtrade-1E293B?style=for-the-badge&logoColor=white)
 ![pandas](https://img.shields.io/badge/pandas-150458?style=for-the-badge&logo=pandas&logoColor=white)
 ![PyTorch](https://img.shields.io/badge/PyTorch-EE4C2C?style=for-the-badge&logo=pytorch&logoColor=white)
+
+**Jogos**<br>
+![Godot](https://img.shields.io/badge/Godot_4-478CBF?style=for-the-badge&logo=godotengine&logoColor=white)
 
 **IA e ferramentas**<br>
 ![OpenRouter](https://img.shields.io/badge/OpenRouter-94A3B8?style=for-the-badge&logo=openrouter&logoColor=black)
@@ -200,6 +205,21 @@ ruim é registrado como resultado, não é "ajustado" até passar.
 | 📈 **Validação prospectiva** | Estratégia aprovada no histórico roda em dry-run com replay semanal e paradas automáticas (drawdown, divergência, identidade) |
 | 🔮 **Modelos de base** | Avaliação do Kronos (previsão de candles) contra baselines simples, com benchmark em GPU AMD (ROCm) |
 | 🔒 **Live impossível** | Sem chave de exchange; bloqueio em várias camadas e API dos bots nunca publicada |
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-isekai-dark.svg"><img src="assets/card-isekai-light.svg" alt="Isekai RPG — RPG de turno isekai com gráficos de anime em 3D (repositório privado)" width="100%"></picture>
+
+Um RPG de turno com tema isekai, feito em Godot pra jogar no celular Android e no PC, em modo paisagem.
+Você renasce em outro mundo, recebe três bênçãos da deusa e recruta aventureiros por invocação. O
+protagonista é o mais forte de longe, mas os chefes de cada capítulo só caem com o time todo. Em
+desenvolvimento: a batalha já é jogável, e a progressão, a cidade com a guilda e a história vêm a seguir.
+
+| | |
+|---|---|
+| ⚔️ **Batalha por turnos** | Barra de velocidade, habilidades com recarga, seis elementos em ciclo, ondas de inimigos e modos automático e ×2 |
+| ✨ **Protagonista apelão** | Barra de bênção divina com um golpe da deusa por batalha; sola as fases comuns, mas não os chefes |
+| 👹 **Chefes com mecânica** | Selo que bloqueia a bênção e fúria quando o herói fica sozinho, para a luta depender do time |
+| 🧪 **Equilíbrio testado** | Lógica de batalha separada da cena e determinística, com testes automáticos e relatório de vitórias por cenário |
+| 🎨 **Visual de anime** | Sombra chapada e contorno por shader; modelos 3D gerados por IA e animados no Mixamo entram no lugar dos bonecos provisórios |
 
 <a href="https://github.com/conjuntivite/BUSCADOR-V1"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-buscador-dark.svg"><img src="assets/card-buscador-light.svg" alt="BUSCADOR-V1 — comparador de preços de hardware" width="100%"></picture></a>
 
