@@ -285,11 +285,11 @@ de volta. Sem servidor de aplicação: HTML e JavaScript estáticos.
 **Eu geralmente programo em CSS** 
 
 ```text
-CSS                      2 repos             ██████░░░░░░░░░░░░░░░░░░░   25.00 % 
-Python                   2 repos             ██████░░░░░░░░░░░░░░░░░░░   25.00 % 
-JavaScript               2 repos             ██████░░░░░░░░░░░░░░░░░░░   25.00 % 
-Dart                     1 repo              ███░░░░░░░░░░░░░░░░░░░░░░   12.50 % 
-TypeScript               1 repo              ███░░░░░░░░░░░░░░░░░░░░░░   12.50 % 
+CSS                      2 repos             ██████░░░░░░░░░░░░░░░░░░░   22.22 % 
+Python                   2 repos             ██████░░░░░░░░░░░░░░░░░░░   22.22 % 
+GDScript                 1 repo              ███░░░░░░░░░░░░░░░░░░░░░░   11.11 % 
+Dart                     1 repo              ███░░░░░░░░░░░░░░░░░░░░░░   11.11 % 
+TypeScript               1 repo              ███░░░░░░░░░░░░░░░░░░░░░░   11.11 % 
 ```
 
 
@@ -299,7 +299,7 @@ TypeScript               1 repo              ███░░░░░░░░�
 ![Lines of Code chart](https://raw.githubusercontent.com/conjuntivite/conjuntivite/main/assets/bar_graph.png)
 
 
- Last Updated on 19/12/2026 09:32:37 UTC
+ Last Updated on 20/12/2026 09:40:30 UTC
 <!--END_SECTION:waka-->
 
 
