@@ -268,11 +268,11 @@ de volta. Sem servidor de aplicação: HTML e JavaScript estáticos.
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/sec-waka-dark.svg"><img src="assets/sec-waka-light.svg" alt="Dados do GitHub" width="100%"></picture>
 
 <!--START_SECTION:waka-->
-![Profile Views](http://img.shields.io/badge/Visualizac%C3%B5es%20do%20perfil-3-blue?style=flat)
+![Profile Views](http://img.shields.io/badge/Visualizac%C3%B5es%20do%20perfil-2-blue?style=flat)
 
 **🐱 Meus dados no GitHub** 
 
-> 📦 77.7 kB Usado no armazenamento do GitHub 
+> 📦 127.0 kB Usado no armazenamento do GitHub 
  > 
 > 🏆 791 Contribuições no ano de 2026
  > 
@@ -299,7 +299,7 @@ TypeScript               1 repo              ███░░░░░░░░�
 ![Lines of Code chart](https://raw.githubusercontent.com/conjuntivite/conjuntivite/main/assets/bar_graph.png)
 
 
- Last Updated on 24/12/2026 10:49:38 UTC
+ Last Updated on 25/12/2026 10:58:15 UTC
 <!--END_SECTION:waka-->
 
 
